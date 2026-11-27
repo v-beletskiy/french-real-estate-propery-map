@@ -5,7 +5,8 @@
   "scripts": {
     "parseData": "node --max-old-space-size=16384 ./parseApartmentsData/index.js",
     "test": "node --test ./client/src/tests/*.test.js",
-    "serve:client": "vite client --host"
+    "serve:client": "vite client --host",
+    "build:client": "vite build client --base=./"
   },
   "author": "",
   "license": "ISC",
