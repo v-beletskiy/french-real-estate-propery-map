@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Map Pitch & Bearing Control</title>
+    <script src="https://unpkg.com/maplibre-gl@3.3.0/dist/maplibre-gl.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/maplibre-gl@3.3.0/dist/maplibre-gl.css"
+    />
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+      }
+      #map {
+        width: 100vw;
+        height: 100vh;
+      }
+      .control-container {
+        position: absolute;
+        bottom: 20px;
+        right: 20px;
+        width: 120px;
+        height: 120px;
+        perspective: 800px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .ball-container {
+        position: relative;
+        width: 100px;
+        height: 100px;
+        transform-style: preserve-3d;
+      }
+      .ball {
+        position: absolute;
+        width: 50px;
+        height: 50px;
+        background: radial-gradient(circle, #4caf50, #357a38);
+        border-radius: 50%;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotateX(0deg) rotateY(0deg);
+        cursor: grab;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        transition: transform 0.1s;
+        z-index: 2;
+      }
+      .rotation-ring {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border: 3px solid rgba(76, 175, 80, 0.8);
+        border-radius: 50%;
+        cursor: grab;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+      }
+      .marker {
+        position: absolute;
+        color: white;
+        font-weight: bold;
+        font-size: 14px;
+        text-shadow: 1px 1px 2px black;
+      }
+      .north {
+        top: -12px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .east {
+        right: -12px;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+      .south {
+        bottom: -12px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .west {
+        left: -12px;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="map"></div>
+    <div class="control-container">
+      <div class="ball-container">
+        <div class="ball"></div>
+        <div class="rotation-ring">
+          <div class="marker north">N</div>
+          <div class="marker east">E</div>
+          <div class="marker south">S</div>
+          <div class="marker west">W</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const ball = document.querySelector(".ball");
+      const ring = document.querySelector(".rotation-ring");
+      let isDraggingBall = false;
+      let isDraggingRing = false;
+      let startX, startY;
+      let pitch = 0,
+        bearing = 0;
+
+      ball.addEventListener("mousedown", (e) => {
+        isDraggingBall = true;
+        startY = e.clientY;
+      });
+
+      document.addEventListener("mousemove", (e) => {
+        if (isDraggingBall) {
+          const deltaY = e.clientY - startY;
+          pitch = Math.max(0, Math.min(60, pitch - deltaY * 0.3));
+          ball.style.transform = `translate(-50%, -50%) rotateX(${pitch}deg) rotateY(${
+            deltaY * 0.5
+          }deg)`;
+          startY = e.clientY;
+        }
+      });
+
+      document.addEventListener("mouseup", () => {
+        isDraggingBall = false;
+        ball.style.transform = "translate(-50%, -50%)";
+      });
+
+      ring.addEventListener("mousedown", (e) => {
+        isDraggingRing = true;
+        startX = e.clientX;
+      });
+
+      document.addEventListener("mousemove", (e) => {
+        if (isDraggingRing) {
+          const deltaX = e.clientX - startX;
+          bearing = (bearing + deltaX * 0.5) % 360;
+          startX = e.clientX;
+        }
+      });
+
+      document.addEventListener("mouseup", () => {
+        isDraggingRing = false;
+      });
+    </script>
+  </body>
+</html>

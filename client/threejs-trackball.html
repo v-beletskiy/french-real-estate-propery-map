@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Map Pitch & Bearing Control</title>
+    <script src="https://unpkg.com/three@0.148.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/controls/TrackballControls.js"></script>
+    <script src="https://unpkg.com/maplibre-gl@3.3.0/dist/maplibre-gl.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/maplibre-gl@3.3.0/dist/maplibre-gl.css"
+    />
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+      }
+      #map {
+        width: 100vw;
+        height: 100vh;
+      }
+      .control-container {
+        position: absolute;
+        bottom: 20px;
+        right: 20px;
+        width: 150px;
+        height: 150px;
+        background: rgba(0, 0, 0, 0.5);
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="map"></div>
+    <div class="control-container">
+      <canvas id="trackballCanvas"></canvas>
+    </div>
+    <script>
+      // Three.js Scene Setup
+      const canvas = document.getElementById("trackballCanvas");
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 1000);
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true });
+      renderer.setSize(150, 150);
+
+      camera.position.z = 3;
+
+      // Create Sphere (Ball) for Pitch Control
+      const sphereGeometry = new THREE.SphereGeometry(0.6, 32, 32);
+      const sphereMaterial = new THREE.MeshStandardMaterial({
+        color: 0x4caf50,
+        metalness: 0.3,
+        roughness: 0.7,
+      });
+      const sphere = new THREE.Mesh(sphereGeometry, sphereMaterial);
+      scene.add(sphere);
+
+      // Create Ring (Bearing Control)
+      const ringGeometry = new THREE.TorusGeometry(0.8, 0.07, 16, 100);
+      const ringMaterial = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        metalness: 0.2,
+        roughness: 0.9,
+      });
+      const ring = new THREE.Mesh(ringGeometry, ringMaterial);
+      ring.rotation.x = Math.PI / 2;
+      scene.add(ring);
+
+      // Lighting
+      const light = new THREE.PointLight(0xffffff, 1, 100);
+      light.position.set(5, 5, 5);
+      scene.add(light);
+
+      // Trackball Controls
+      const controls = new THREE.TrackballControls(camera, renderer.domElement);
+      controls.noZoom = true;
+      controls.noPan = true;
+      controls.rotateSpeed = 2.0;
+
+      function animate() {
+        requestAnimationFrame(animate);
+        controls.update();
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      // Syncing Three.js with Map Pitch and Bearing
+      controls.addEventListener("change", () => {
+        const rotation = sphere.rotation;
+        const pitch = Math.max(
+          0,
+          Math.min(60, THREE.MathUtils.radToDeg(rotation.x * 2))
+        );
+        const bearing = THREE.MathUtils.radToDeg(camera.rotation.z);
+        console.log(pitch, bearing);
+      });
+    </script>
+  </body>
+</html>

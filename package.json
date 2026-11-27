@@ -1,0 +1,22 @@
+{
+  "name": "french_property_prices_map",
+  "version": "1.0.0",
+  "main": "app.js",
+  "scripts": {
+    "parseData": "node --max-old-space-size=16384 ./parseApartmentsData/index.js",
+    "test": "node --test ./client/src/tests/*.test.js",
+    "serve:client": "vite client --host"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "type": "module",
+  "dependencies": {
+    "axios": "^1.7.9",
+    "iconv-lite": "^0.7.2",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "vite": "^5.4.21"
+  }
+}
