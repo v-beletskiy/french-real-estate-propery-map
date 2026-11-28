@@ -17,7 +17,16 @@ export async function withMinimumDelay(promise, ms = 500) {
 }
 
 export async function fetchTiles() {
-  return fetchJson(DATA_URLS.tiles);
+  const style = await fetchJson(DATA_URLS.tiles);
+  const baseUrl = new URL(import.meta.env.BASE_URL, document.baseURI);
+  const source = style.sources.protomaps;
+
+  source.url = `pmtiles://${new URL(source.url, baseUrl)}`;
+  style.sprite = new URL(style.sprite, baseUrl).href;
+  // MapLibre substitutes the glyph URL placeholders when it requests a font range.
+  style.glyphs = `${baseUrl}${style.glyphs}`;
+
+  return style;
 }
 
 export async function fetchRegions() {
@@ -25,7 +34,8 @@ export async function fetchRegions() {
 }
 
 export async function fetchDepartments(regionCode) {
-  return fetchJson(`${DATA_URLS.departmentsBase}/${regionCode}.json`);
+  const url = new URL(`../departments/${regionCode}.json`, import.meta.url);
+  return fetchJson(url);
 }
 
 export function buildRegionsGeoJson(data) {

@@ -1,5 +1,9 @@
+import { Protocol } from "pmtiles";
 import { FRANCE_MAX_BOUNDS, INITIAL_VIEW_STATE } from "../config.js";
 import { deck, maplibregl } from "../vendorGlobals.js";
+
+const pmtilesProtocol = new Protocol();
+maplibregl.addProtocol("pmtiles", pmtilesProtocol.tile);
 
 export function createBaseMap({ container, tiles }) {
   return new maplibregl.Map({

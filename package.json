@@ -15,6 +15,7 @@
   "dependencies": {
     "axios": "^1.7.9",
     "iconv-lite": "^0.7.2",
+    "pmtiles": "^4.5.0",
     "sqlite3": "^5.1.7"
   },
   "devDependencies": {

@@ -384,5 +384,7 @@ function updateViewportMode() {
   state.map.instance?.resize();
 }
 
-window.addEventListener("resize", updateViewportMode);
-updateViewportMode();
+if (window.location.protocol !== "file:") {
+  window.addEventListener("resize", updateViewportMode);
+  updateViewportMode();
+}

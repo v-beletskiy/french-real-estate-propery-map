@@ -6,12 +6,12 @@
   "sources": {
     "protomaps": {
       "type": "vector",
-      "url": "https://maps.datawan.id/tiles/planet.json",
-      "attribution": "<a href=\"https://datawan.id\">Datawan</a> | <a href=\"https://github.com/protomaps/basemaps\">Protomaps</a> © <a href=\"https://openstreetmap.org\">OpenStreetMap</a>"
+      "url": "basemap/france.pmtiles",
+      "attribution": "<a href=\"https://github.com/protomaps/basemaps\">Protomaps</a> © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
     }
   },
-  "sprite": "https://maps.datawan.id/sprites/white",
-  "glyphs": "https://maps.datawan.id/glyphs/{fontstack}/{range}.pbf",
+  "sprite": "basemap/sprites/white",
+  "glyphs": "basemap/fonts/{fontstack}/{range}.pbf",
   "layers": [
     {
       "id": "background",

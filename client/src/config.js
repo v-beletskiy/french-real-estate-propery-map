@@ -16,7 +16,6 @@ export const DESKTOP_ONLY_MIN_WIDTH = 1024;
 export const DATA_URLS = {
   tiles: new URL("../tiles.json", import.meta.url).toString(),
   regions: new URL("../regions.json", import.meta.url).toString(),
-  departmentsBase: new URL("../departments", import.meta.url).toString(),
 };
 
 export const CHARACTER_SET =
