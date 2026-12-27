@@ -28,7 +28,7 @@ export function waitForMapIdle(map) {
 }
 
 export function createDeckOverlay({ layers, effects }) {
-  return new deck.MapboxOverlay({
+  return new deck.MapLibreOverlay({
     layers,
     effects,
   });
