@@ -12,6 +12,12 @@ import { deck, d3, turf } from "../vendorGlobals.js";
 
 export { MATERIAL_ELEMENT_LIGHTING_CONFIG };
 
+// Draw labels over extruded polygons without changing the map's depth buffer.
+const LABEL_PARAMETERS = {
+  depthCompare: "always",
+  depthWriteEnabled: false,
+};
+
 export function shouldHideCityLabels(state) {
   return (
     state.selection.regionCode === FRENCH_REGION_CODES.ILE_DE_FRANCE &&
@@ -163,9 +169,7 @@ export function createLabelsLayer({
     outlineColor: [66, 45, 24, 135],
     billboard: true,
     pickable: false,
-    parameters: {
-      depthTest: false,
-    },
+    parameters: LABEL_PARAMETERS,
     transitions: {
       getColor: transitionDuration,
       getBackgroundColor: transitionDuration,
@@ -200,9 +204,7 @@ export function createCityLabelsLayer(state, progress = 1) {
     stroked: true,
     filled: true,
     getPixelOffset: [-(circleSizePx / 3 + gapPx), 0],
-    parameters: {
-      depthTest: false,
-    },
+    parameters: LABEL_PARAMETERS,
   });
 
   const textLayer = new deck.TextLayer({
@@ -229,9 +231,7 @@ export function createCityLabelsLayer(state, progress = 1) {
     pickable: false,
     getTextAnchor: "start",
     getPixelOffset: [0, 0],
-    parameters: {
-      depthTest: false,
-    },
+    parameters: LABEL_PARAMETERS,
   });
 
   return [circleLayer, textLayer];
